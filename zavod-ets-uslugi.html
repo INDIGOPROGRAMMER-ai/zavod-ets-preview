@@ -1546,6 +1546,10 @@ a.dp-cc .cc-img img{transition:transform .5s}a.dp-cc:hover .cc-img img{transform
 .dp-mk{margin-top:14px;font-size:16px;font-weight:800;color:var(--blue)}
 .dt-spec{max-width:760px}.dt-spec .dp-spec{margin-top:6px}
 .dt-mods{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 24px}
+/* many modifications (МК): the chips run under text and photo in one row; the text column keeps its own rhythm */
+@media (min-width:901px){.dt-hero.mw .dp-hg{grid-template-rows:auto auto auto auto 1fr auto auto;row-gap:0}.dt-hero.mw .dp-hg>div:first-child{display:contents}
+.dt-hero.mw .dp-hg>div:first-child>*{grid-column:1}.dt-hero.mw .dp-back{grid-row:1;justify-self:start}.dt-hero.mw .crumbs{grid-row:2}.dt-hero.mw h1{grid-row:3}.dt-hero.mw .dp-lead{grid-row:4}
+.dt-hero.mw .dp-hg>div:first-child>.dt-mods{grid-row:6;grid-column:1/-1}.dt-hero.mw .dp-cta-b{grid-row:7}.dt-hero.mw .dp-hero-f{grid-column:2;grid-row:1/6;align-self:start}}
 .dt-mods span{font-size:14px;font-weight:800;color:var(--steel);margin-right:4px}
 .dt-mods b{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;font-weight:800;color:var(--blue);white-space:nowrap}
 @media (max-width:640px){.dt-mods{margin:14px 0 16px;gap:6px}.dt-mods b{font-size:13px;padding:5px 10px}}
