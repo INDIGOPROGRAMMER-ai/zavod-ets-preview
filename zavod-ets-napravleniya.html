@@ -1091,6 +1091,41 @@ h2{font-size:clamp(28px,3.1vw,44px);line-height:1.12}
 /* /mobile v2 */
 </style>
 <style>
+/* drawings of the design department: paper-like sheets, a click opens the viewer */
+.dw-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.dw{margin:0;display:flex;flex-direction:column}
+.dw-img{position:relative;display:block;width:100%;padding:clamp(10px,1.1vw,16px);border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:zoom-in;box-shadow:0 18px 44px rgba(15,31,53,.10);transition:box-shadow .25s,transform .25s,border-color .25s}
+.dw-img img{display:block;width:100%;height:auto;aspect-ratio:1400/990}
+.dw-img:hover,.dw-img:focus-visible{transform:translateY(-3px);border-color:var(--sky);box-shadow:0 26px 60px rgba(15,31,53,.16)}
+.dw-z{position:absolute;right:clamp(18px,1.6vw,26px);bottom:clamp(18px,1.6vw,26px);display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 11px;border-radius:999px;background:var(--navy);color:#fff;font:800 14px var(--sans);box-shadow:0 8px 20px rgba(15,31,53,.25);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.dw-img:hover .dw-z,.dw-img:focus-visible .dw-z{opacity:1;transform:none}
+.dw figcaption{display:flex;flex-direction:column;gap:4px;padding:18px 4px 0}
+.dw figcaption b{font-size:clamp(17px,1.3vw,20px);font-weight:800;color:var(--ink);line-height:1.3}
+.dw figcaption>span:not(.dw-a){font-size:15px;color:var(--body);line-height:1.45}
+.dw figcaption em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--steel);margin-top:2px}
+.dw-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dw-a button,.dw-a a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:var(--rs);font:800 14.5px var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.dw-a button{border:0;background:var(--blue);color:#fff}.dw-a button:hover{background:var(--navy)}
+.dw-a a{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--line2)}.dw-a a:hover{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.dw-g.n1{grid-template-columns:1fr}
+.dw-wide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,3vw,48px);align-items:center}
+.dw-wide figcaption{padding:0}
+@media (hover:none){.dw-z{opacity:1;transform:none}}
+@media (max-width:900px){.dw-g,.dw-wide{grid-template-columns:1fr}.dw-wide{gap:0}.dw-wide figcaption{padding:16px 2px 0}.dw-z{opacity:1;transform:none;padding:8px 12px 8px 10px;font-size:13px}}
+/* viewer */
+.dwv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:flex;flex-direction:column;background:#0b1526;color:#fff}
+.dwv[hidden]{display:none}
+.dwv-bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(0,0,0,.25)}
+.dwv-t{flex:1;min-width:0;font:800 15px/1.3 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwv-bar button,.dwv-bar a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:42px;height:42px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:800 17px var(--sans);text-decoration:none;cursor:pointer}
+.dwv-bar a{font-size:14px}
+.dwv-bar button:hover,.dwv-bar a:hover{background:rgba(255,255,255,.24)}
+.dwv-s{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none}
+.dwv-s.drag{cursor:grabbing}
+.dwv-s img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none}
+.dwv-h{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 12px;border-radius:8px;background:rgba(0,0,0,.45);font:600 13px var(--sans);pointer-events:none;white-space:nowrap}
+@media (max-width:700px){.dwv-bar{padding:8px;gap:6px}.dwv-bar button,.dwv-bar a{min-width:38px;height:38px;padding:0 9px}.dwv-t{font-size:13px}.dwv-h{display:none}}
+
 .dnav{position:sticky;top:calc(var(--hdr) + env(safe-area-inset-top,0px));z-index:29}
 .dp-hero h1.h1-2 small{display:block;font-size:.5em;line-height:1.18;margin-top:.22em;font-weight:800;color:var(--ink);letter-spacing:-.005em}
 .dp-d2.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.dp-d2.n5 a{grid-column:span 2}.dp-d2.n5 a:nth-child(-n+2){grid-column:span 3}
@@ -1341,7 +1376,31 @@ a.dtab:hover{color:var(--ink)}a.dtab[aria-current="page"]:hover{color:#fff;backg
 .m3-load{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:700 15px var(--sans);color:var(--body)}
 .m3-root.ready .m3-load{display:none}
 .m3-fallback{display:none;position:absolute;top:0;right:0;bottom:0;left:0;align-items:center;justify-content:center;padding:24px;text-align:center;font:700 16px var(--sans);color:var(--steel)}
-.m3-root.nogl .m3-fallback{display:flex}.m3-root.nogl canvas,.m3-root.nogl .m3-ui,.m3-root.nogl .m3-zoom,.m3-root.nogl .m3-hint,.m3-root.nogl .m3-load,.m3-root.nogl .m3-tabs{display:none}
+.m3-root.nogl .m3-fallback{display:flex}
+/* two viewers one under the other (pipeline, then tank): each one fits the screen under the pinned bars */
+.m3-top .dp-h2{margin:0 0 clamp(16px,2.2vh,26px)}
+.m3-sec .m3-root{min-height:min(calc(100vh - var(--m3top,139px) - 30px),1000px);min-height:min(calc(100svh - var(--m3top,139px) - 30px),1000px)}
+.m3-sec .m3-root+.m3-root{margin-top:clamp(30px,4.4vh,48px)}
+.m3-sec .m3-head{margin-bottom:12px}
+.m3-sub{margin:0;font:800 20px/1.25 var(--sans);color:#fff;letter-spacing:.01em}
+@media (max-width:700px){.m3-sub{font-size:18px}.m3-sec .m3-head{margin-bottom:10px}}
+/* a quiet pulse invites to the next step: the main button until it is first pressed, the captions button once the system is shown */
+@keyframes m3pz{0%{box-shadow:0 0 0 0 rgba(96,168,255,.5),0 10px 24px rgba(27,98,196,.35)}70%{box-shadow:0 0 0 13px rgba(96,168,255,0),0 10px 24px rgba(27,98,196,.35)}100%{box-shadow:0 0 0 0 rgba(96,168,255,0),0 10px 24px rgba(27,98,196,.35)}}
+@keyframes m3pzl{0%{box-shadow:inset 0 0 0 1.5px var(--line2),0 0 0 0 rgba(96,168,255,.6)}60%{box-shadow:inset 0 0 0 2px var(--blue),0 0 0 11px rgba(96,168,255,0)}100%{box-shadow:inset 0 0 0 1.5px var(--line2),0 0 0 0 rgba(96,168,255,0)}}
+.m3-root.pz-heat .m3-p{animation:m3pz 2.8s cubic-bezier(.3,.6,.4,1) 1.2s infinite}
+.m3-root.pz-lab .m3-lb{animation:m3pzl 2.4s ease-out .8s infinite;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.m3-root.pz-heat .m3-p,.m3-root.pz-lab .m3-lb{animation:none}.m3-root.pz-lab .m3-lb{box-shadow:inset 0 0 0 2px var(--blue)}}
+/* fallback without live 3D: a pre-recorded turning video (or stills) in the same window with the same buttons */
+.m3-fb{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;background:#272e3a;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.m3-fb.zoomed{cursor:move;touch-action:none}
+.m3-fb-z{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0}
+.m3-fb-z img,.m3-fb-z video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;pointer-events:none}
+.m3-fb-z .on{opacity:1}
+.m3-fb-w{position:absolute;left:50%;top:16px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.22);border-top-color:#fff;opacity:0;transition:opacity .3s;animation:m3spin .9s linear infinite;pointer-events:none}
+.m3-fb.busy .m3-fb-w{opacity:1}
+@keyframes m3spin{to{transform:rotate(360deg)}}
+.m3-root.fb canvas,.m3-root.fb .m3-labels{display:none}
+.m3-root.fb.nocube .iv-cube,.m3-root.fb.nocube .iv-tri{display:none}.m3-root.nogl canvas,.m3-root.nogl .m3-ui,.m3-root.nogl .m3-zoom,.m3-root.nogl .m3-hint,.m3-root.nogl .m3-load,.m3-root.nogl .m3-tabs{display:none}
 @media (max-width:700px){.m3{flex-basis:400px}.m3-ui{right:66px;left:12px;bottom:12px}.m3-ui button{min-height:44px;font-size:14px;padding:0 14px}.m3-zoom{right:12px;bottom:12px}.m3-lab span{font-size:12px;padding:5px 9px}.m3-temp{right:12px;top:12px;font-size:12.5px}.m3-hint{left:12px;top:12px}}
 /* Inventor window around the viewer: slices of the designer's real Inventor 2027 screenshots (decorative, nothing in it is clickable).
    1 screenshot px = --s css px; at 125 % Windows scaling .8 maps it 1:1 onto screen pixels */
@@ -1469,6 +1528,17 @@ a.dp-cc .cc-img img{transition:transform .5s}a.dp-cc:hover .cc-img img{transform
 .dp-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;font-weight:800;color:var(--blue);text-decoration:none;transition:border-color .2s,box-shadow .2s}
 .dp-back:hover{border-color:var(--sky);box-shadow:0 8px 20px rgba(15,31,53,.08);color:var(--blue)}
 .dt-m{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
+.dt-m .dp-h2{font-size:clamp(24px,2.1vw,32px)}.nw{white-space:nowrap}
+/* a block without a picture (the cabinets' interior is not shown): text and the list side by side */
+.dt-t{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;align-items:start}
+.dt-t .dp-h2{grid-column:1/-1;font-size:clamp(24px,2.1vw,32px)}.dt-t .dp-p{margin:0}.dt-t .dp-check{margin-top:0}.dt-ok .dp-h2{display:flex;align-items:center;gap:14px}.dt-ok .dp-p{grid-column:1/-1;max-width:780px}.ic-ok{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(27,98,196,.28)}.ic-ok svg{display:block}
+/* bottom of an equipment page: the way back to production first, then the other equipment */
+.dp-oback{display:inline-flex;align-items:center;gap:14px;margin:0 0 clamp(30px,3.4vw,44px);padding:14px 26px 14px 16px;border-radius:999px;border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);text-decoration:none;font-size:17px;font-weight:800;line-height:1.25;transition:background-color .2s,color .2s,box-shadow .2s}
+.dp-oback>svg{flex:none;width:38px;height:38px;padding:9px;border-radius:50%;background:var(--blue);color:#fff;box-sizing:border-box}
+.dp-oback small{display:block;font-size:13.5px;font-weight:600;color:var(--steel);margin-top:2px}
+.dp-oback:hover{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(27,98,196,.22)}.dp-oback:hover small{color:rgba(255,255,255,.85)}.dp-oback:hover>svg{background:#fff;color:var(--blue)}
+.dp-others.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+[id^="eq-"]{scroll-margin-top:170px}
 .dt-m.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.dt-m.rev figure{order:2}
 .dt-m figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 50px rgba(15,31,53,.14);background:var(--bg2)}
 .dt-m img{width:100%;height:100%;object-fit:cover}
@@ -1482,7 +1552,7 @@ a.dp-cc .cc-img img{transition:transform .5s}a.dp-cc:hover .cc-img img{transform
 .dp-others.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .dp-oc-back i{color:var(--blue)}
 @media (max-width:1300px){.dp-others.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){.dt-m,.dt-m.rev{grid-template-columns:1fr;gap:18px}.dt-m.rev figure{order:0}.dp-others.n3{grid-template-columns:1fr}}
+@media (max-width:900px){.dt-m,.dt-m.rev{grid-template-columns:1fr;gap:18px}.dt-t{grid-template-columns:1fr;gap:14px}.dp-others.n2{grid-template-columns:1fr}.dp-oback{display:flex;font-size:16px;padding:12px 18px 12px 12px}.dt-m.rev figure{order:0}.dp-others.n3{grid-template-columns:1fr}}
 .dp-spec{margin:16px 0 0;border-top:1px solid var(--line2)}
 .dp-spec div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
 .dp-spec dt{font-size:14.5px;font-weight:600;color:var(--steel)}
@@ -1753,7 +1823,11 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){upd();tk=false})}},{passive:true});
  addEventListener('resize',upd);upd();
 })();
-</script>
+</script><script>/* «Назад», хлебные крошки и вкладка своего направления: если посетитель пришёл как раз с той страницы, возвращаем его туда же, где он был (история браузера помнит прокрутку) */
+(function(){var ref=document.referrer;if(!ref||!window.history||history.length<2)return;
+document.addEventListener('click',function(e){var a=e.target;while(a&&a.tagName!=='A')a=a.parentNode;if(!a||!a.href||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+ if(!(a.hasAttribute('data-back')||(a.parentNode&&a.parentNode.className==='crumbs')||a.getAttribute('aria-current')==='page'))return;
+ try{var r=document.createElement('a'),t=document.createElement('a');r.href=ref;t.href=a.href;if(r.protocol+r.host+r.pathname===t.protocol+t.host+t.pathname){e.preventDefault();history.back()}}catch(x){}},true)})();</script>
 <style>
 .ck{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:min(400px,calc(100vw - 40px));max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:#fff;color:var(--ink,#0F1F35);border:1px solid var(--line,#DDE3EA);border-radius:14px;box-shadow:0 18px 50px rgba(15,31,53,.18);padding:18px 18px 16px;font:600 15px/1.55 var(--sans,'Nunito',Arial,sans-serif);opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
 .ck.on{opacity:1;transform:none}
