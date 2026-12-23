@@ -2481,7 +2481,7 @@ function Viewer(root,opts){var self=this;this.root=root;root.classList.add('m3-n
  cv.addEventListener('wheel',function(e){if(!e.ctrlKey&&!e.metaKey){self.hint();return}e.preventDefault();self.zoom(e.deltaY>0?1.1:0.9)},{passive:false});
  cv.addEventListener('dblclick',function(){self.resetView()});
  root.querySelectorAll('[data-m3]').forEach(function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-m3');
-  if(a=='heat')root.__hp=1;if(a=='labels')root.__lp=1;
+  if(a=='heat'){root.__hp=1;var hn=root.querySelector('.m3-hint');if(hn)hn.classList.add('hide')}if(a=='labels')root.__lp=1;
   if(a=='heat'||a.indexOf('scene:')==0)self.fit();if(a=='in')self.zoom(0.85);else if(a=='out')self.zoom(1.18);else if(a=='reset')self.resetView();else if(a=='heat')self.toggleHeat();else if(a=='labels'){var on=root.classList.contains('m3-nolab');root.classList.toggle('m3-nolab',!on);b.setAttribute('aria-pressed',on?'true':'false');var t=on?'Скрыть подписи':'Показать подписи';b.setAttribute('aria-label',t);b.setAttribute('title',t)}else if(a=='explode')self.toggleExplode();
   else if(a.indexOf('scene:')==0)self.setScene(a.slice(6));self.ui()})});
  /* a graphics card that drops the model (driver reset, too many pages with 3D) hands the block over to the video */
@@ -2759,7 +2759,7 @@ FB.prototype.play=function(){var v=this.cur;if(!v||this.mode=='img')return;if(th
 FB.prototype.user=function(){var h=this.root.querySelector('.m3-hint');if(h&&!this._hid){this._hid=1;setTimeout(function(){h.style.opacity='0'},2500)}};
 FB.prototype.bind=function(){var self=this,r=this.root,w=this.w,drag=null,pinch=null,resume=null;
  [].forEach.call(r.querySelectorAll('[data-m3]'),function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-m3'),s=self.st;
-  if(a=='heat'){r.__hp=1;s.showing=!s.showing;if(!s.showing)s.exploded=false;self.show()}
+  if(a=='heat'){r.__hp=1;var hn=r.querySelector('.m3-hint');if(hn)hn.classList.add('hide');s.showing=!s.showing;if(!s.showing)s.exploded=false;self.show()}
   else if(a=='explode'){if(!s.showing)return;s.exploded=!s.exploded;self.show()}
   else if(a=='labels'){r.__lp=1;s.labels=!s.labels;self.show()}
   else if(a=='in')self.zoom(1.25);else if(a=='out')self.zoom(0.8);else if(a=='reset')self.reset();
